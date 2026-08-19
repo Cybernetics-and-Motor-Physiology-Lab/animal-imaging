@@ -1,0 +1,95 @@
+imagingPipeline GitHub review - function/dependency inventory
+
+CLASS METHODS (imagingPipeline.m)
+
+- obj = imagingPipeline(dataRoot)  % Constructor
+- val = get.nifti_dir(obj)
+- val = get.nifti_raw(obj)
+- val = get.nifti_derivatives(obj)
+- savePipe(obj)
+- p = resolvePath(obj, p)
+- obj = markConverted(obj, seriesPath)
+- obj = markFailed(obj, seriesPath, msg)
+- obj = markExcluded(obj, seriesPath)
+- fname = buildBIDSFilename(obj, idx)
+- obj = initializeBIDS(obj)
+- outputFullPath = copyFolderStructure(obj, templateStructPath, outputStructPath)
+- [groups, summary] = discoverNIfTIGroups(obj, srcPath)
+- obj = addAtlas(obj)
+- obj = selectAtlas(obj)
+- obj = specifyANTsDirectory(obj, antsDir)
+- obj = specifyDICOM_dir(obj, DICOM_dirpath)
+- obj = trackDICOMs(obj)
+- obj = organizeDicomToBids(obj, namingRules)
+- obj = convertDicomToNIfTI(obj, BIDS_map)
+- obj = reorientNIFTIs(obj)
+- obj = setOrigin(obj, niftiFolder)
+- obj = alignWithinSession(obj, srcPath)
+- obj = coregisterToReference(obj, srcPath, reference)
+- obj = segmentTissue(obj, referenceImage, TPM)
+- obj = createBrainMask(obj)
+- obj = stripSkull(obj, brainMask)
+- obj = ANTs_registration(obj, fixed, moving, fixedMask, movingMask)
+- obj = ANTs_applyTransform(obj, moving, fixed, transformsDir, outDir, inverse)
+- obj = extractSurface(obj, niftiFile, threshold)
+- obj = fuseCTwithMRI(obj, CT, MRI, threshold)
+- obj = DBS_parse(obj, fusedImg)
+- obj = DBS_reslice_and_aggregate(obj, subMRI, rideAlongImages)
+- mr_slices = DBS_prepare_for_plotting(obj, aggregate_folder)
+
+CUSTOM / PROJECT HELPER FUNCTIONS REFERENCED BY imagingPipeline.m
+
+- confirmOverwrite
+- isAbsolutePath
+- scanBidsLayout
+- scanDICOMfolders
+- dicom_to_bids
+- niftiSwapDim
+- getANTsPreset
+- vox2pos
+
+THIRD-PARTY MATLAB FUNCTIONS / TOOLBOXES REFERENCED BY imagingPipeline.m
+
+- dicm2nii (Xiangrui Li DICOM-to-NIfTI converter)
+- bids.layout, bids.copy_to_derivative (BIDS-MATLAB)
+- SPM: spm, spm_vol, spm_read_vols, spm_write_vol, spm_jobman, spm_image, spm_get_space
+- kjm_DBS_parse2 (DBS reslice / dbs_parse tool)
+- cprintf
+- progressbar
+- imfill (Image Processing Toolbox)
+- pca (Statistics and Machine Learning Toolbox)
+
+EXTERNAL COMMAND-LINE TOOLS
+
+- ANTs: antsRegistration
+- ANTs: antsApplyTransforms
+
+STANDALONE / VISUALIZATION FUNCTIONS REFERENCED BY EXAMPLE SCRIPTS
+
+- nifti_to_surf
+- ctmr
+- sortElectrodes
+- electrodes2surf
+- ctmr_surf
+- label_add_popout
+- loc_view
+- dbs_inplane_sliceplot_sites
+- dbs_inplane_sliceplot_activation
+- add_roi_surface
+- build_seeg_lead
+- transformLeadDBSNativeToRaw
+- MRIcroS
+- atlasVolumeToPoints
+- mapAtlasToSurface
+- viewGii
+- parseJohnsonAtlasLabels
+- mapVertexLabelsToAtlasTable
+- giftiTools
+- gifti (SPM GIfTI support)
+
+PATH / PORTABILITY REVIEW
+
+- No references to /Users/<profile>, /home/<profile>, /Volumes/<profile>, or the user's name remain in the GitHub-ready files.
+- Example scripts intentionally retain generic placeholders such as path/to/... and .../nifti/... that users must replace.
+- imagingPipeline constructor now starts folder selection from pwd rather than /Users.
+- ANTs discovery/path setup was made platform-aware (which on macOS/Linux, where on Windows, pathsep for PATH).

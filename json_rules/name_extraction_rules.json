@@ -1,0 +1,37 @@
+{
+  "CT_keep": [
+    "Head",
+    "InnerEarUHR",
+    "DE",
+    "(H|Q|U)r\\d+"
+  ],
+  "CT_contrast": [  ],
+  "MR_keep": [
+    "MP2RAGE",
+    "MPRAGE",
+    "BRAVO",
+    "T1map",
+    "UNI",
+    "T2",
+    "FLAIR",
+    "CUBE",
+    "WM",
+    "HS"
+  ],
+  "MR_contrast": [
+    "Gad",
+    "gad"
+  ],
+  "plane_tokens": {
+    "Ax": ["Ax"],
+    "Sag": ["SAG"],
+    "Cor": ["Cor"]
+  },
+  "Exclude": [
+    "Localizers",
+    "localizer",
+    "Patient Protocol",
+    "Patient_Protocol",
+    "Topo"
+  ]
+}
